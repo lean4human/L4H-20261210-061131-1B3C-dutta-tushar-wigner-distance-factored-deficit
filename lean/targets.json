@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061131-1B3C-dutta-tushar-wigner-distance-factored-deficit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For single-qubit density matrices $\\rho,\\sigma$, use the Wigner distance $C$ in the fixed Wootters product frame and define the tensor-product deficit by\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\nDoes there exist one real-valued function $f$ of the second state such that\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)\n$$\nfor every equatorial magic state $\\rho$ and every single-qubit state $\\sigma$ whose Bloch-coordinate product is positive? Here equatorial magic means $r_z(\\rho)=0$ and $C(\\rho)>0$. The condition on $\\sigma$ is $r_x(\\sigma)r_y(\\sigma)r_z(\\sigma)>0$.",
+          "title": "Positive-branch factorization of the Wigner-distance deficit (Dutta–Tushar, Conjecture 5.5)",
+          "value": "This asks whether the loss from the product upper bound, divided by $C(\\rho)$, is independent of the equatorial magic input when the second state is fixed on the positive Bloch-product branch."
+        },
+        "zh": {
+          "statement": "对单量子比特密度矩阵 $\\rho,\\sigma$，在固定的 Wootters 乘积相空间框架中取 Wigner 距离 $C$，并定义张量积亏量\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\n是否存在一个只依赖第二个态的实值函数 $f$，使得对每个赤道魔态 $\\rho$ 和每个 Bloch 坐标乘积为正的单量子比特态 $\\sigma$，均有\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)?\n$$\n其中，赤道魔态满足 $r_z(\\rho)=0$ 和 $C(\\rho)>0$，而 $\\sigma$ 满足 $r_x(\\sigma)r_y(\\sigma)r_z(\\sigma)>0$。",
+          "title": "Wigner 距离亏量在正分支的因子化（Dutta–Tushar 猜想 5.5）",
+          "value": "固定 Bloch 坐标乘积为正的第二个态后，本题考察实际距离相对乘积上界的亏量除以 $C(\\rho)$，是否与赤道魔态输入无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Soumyojyoti Dutta",
+          "Tushar"
+        ],
+        "locator": "Printed p. 9, §5.4, Conjecture 5.5 (Factored deficit), Eq. (20), the factorization for equatorial magic states and a second state with positive Bloch-coordinate product.",
+        "path": "README.md",
+        "prior_credit": "Dutta and Tushar give numerical evidence on a meridian slice in §5.3 and propose the factorization in Eq. (20), with extra conditions on the factor. TrureTuring’s fixed Lean declaration refutes the existence of a factor depending only on the second state. This also refutes Eq. (20) with the paper’s extra conditions.",
+        "revision": "d3c81e062e4c1bbd3da3797f28e44e3b64f99a55",
+        "sha256": "052f3c361fa0b7b501ae2e6e415d7b658775cb4e1b9a6440585522b17cec96db"
+      },
+      "state": "preparing",
+      "target_digest": "9f1942a275deb21f61df4dfda4060f5c95afdc98c4fcb08152ad47d75f4d6a60"
+    }
+  }
 }
