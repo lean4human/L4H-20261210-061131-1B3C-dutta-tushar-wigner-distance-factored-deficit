@@ -24,6 +24,30 @@
           "value": "固定 Bloch 坐标乘积为正的第二个态后，本题考察实际距离相对乘积上界的亏量除以 $C(\\rho)$，是否与赤道魔态输入无关。"
         }
       },
+      "review": {
+        "boundary_cases": "Singular density matrices remain eligible. The first state’s C=0 and the second state’s Bloch product equal to zero are excluded by strict inequalities. The registered positive branch leaves all other values of the factor unconstrained.",
+        "correspondence": {
+          "conclusion": "One real function of σ alone is required to give D(ρ,σ)=C(ρ)f(σ) simultaneously for every pair in the stated domain.",
+          "correspondence": "The source frame signs and trace normalization match phasePoint and Wigner. The compact stabilizer Wigner hull makes the infimum a minimum, and the existential function followed by two universal binders implements the common factor.",
+          "definitions": "Sections 2.1 and 2.3 and Definition 3.1 fix the pure Pauli stabilizers, the Wootters frame, and the L1 distance to the stabilizer Wigner hull. Section 5.2 and the Fig. 1 caption specify the sign-product test and the deficit.",
+          "hypotheses": "The two matrices are positive semidefinite with trace one. The first has zero Z expectation and C(ρ)>0. The second has strictly positive product of its X, Y, and Z expectations.",
+          "reviewer": "site-review-K5AngRWmJCuEwuyYqfVuYMgIszFt3Z6crB1hBz2pSn4",
+          "scope": "The registered equality clause is necessary for the original conjecture with its additional conditions on f. The broader dependence on C(ρ) and the signed Pauli invariants in §8.4(iv) is a separate question.",
+          "source_statement": "The source is arXiv:2603.20792v4, p. 9, §5.4, Conjecture 5.5, Eq. (20). The frozen README registers the equality for all equatorial magic ρ and all qubit σ with positive Bloch-coordinate product."
+        },
+        "dependencies": "The target imports only Mathlib and defines its own Pauli sets, frame, free hull and L1 distances. The proof citation separately uses the pinned TrureTuring declaration, with elaboration and proof validation assigned to the service and repository CI.",
+        "domains": "The input states range over density matrices on ℂ², and their tensor product is a density matrix on ℂ² ⊗ ℂ². The real function extends from density matrices to all one-qubit matrices without changing the tested equalities.",
+        "evidence": {
+          "audit_sha256": "1a0a4771f1e1cf421487f58aee689078ff3914d8d9f60c32f4d870b0abe1f27e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46f578d61dcf0e48bd2feede3352187ccd8730f42b1c85ca750235b7600ae038"
+        },
+        "nonvacuity": "The dossier and fixed declaration exhibit two pure equatorial magic input states and a common pure positive-branch second state. The finite free Wigner hull contains computational-basis stabilizers in each dimension.",
+        "preparer": "site-publication-d3c81e062e4c1bbd3da3797f28e44e3b64f99a55",
+        "reviewer": "site-review-K5AngRWmJCuEwuyYqfVuYMgIszFt3Z6crB1hBz2pSn4",
+        "source_sha256": "052f3c361fa0b7b501ae2e6e415d7b658775cb4e1b9a6440585522b17cec96db",
+        "target_digest": "9f1942a275deb21f61df4dfda4060f5c95afdc98c4fcb08152ad47d75f4d6a60"
+      },
       "source": {
         "authors": [
           "Soumyojyoti Dutta",
@@ -35,7 +59,7 @@
         "revision": "d3c81e062e4c1bbd3da3797f28e44e3b64f99a55",
         "sha256": "052f3c361fa0b7b501ae2e6e415d7b658775cb4e1b9a6440585522b17cec96db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f1942a275deb21f61df4dfda4060f5c95afdc98c4fcb08152ad47d75f4d6a60"
     }
   }
