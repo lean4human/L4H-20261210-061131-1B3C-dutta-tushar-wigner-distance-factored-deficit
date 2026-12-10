@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness allows singular matrices, so rank-one states remain in the domain alongside full-rank states.",
+      "clause": "density-matrices",
+      "conclusion": "The factorization is tested on physical density matrices of one qubit each, including mixed inputs.",
+      "definitions": "The frozen manuscript defines a density matrix by positive semidefiniteness and trace one, encoded as the two conjuncts of IsDensity.",
+      "dependencies": "QubitMatrix fixes both matrix indices to Fin 2 over the complex numbers. PosSemidef and trace are provided by Mathlib.",
+      "hypotheses": "Both the first and second states must satisfy IsDensity before the implication yields an equality.",
+      "nonvacuity": "The full density domain contains the maximally mixed qubit and all pure qubit states. The pinned counterexample uses pure states satisfying the additional hypotheses.",
+      "quantifiers": "The universal binders of the target range over two complex two-by-two matrices, with the density predicate required of each.",
+      "scope_and_credit": "The use of density matrices implements the authors’ qubit states in §5.4 and preserves the manuscript’s mixed-state scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero Pauli expectation is represented by the real number zero. In particular the equation for the first Z coordinate is exact.",
+      "clause": "pauli-expectations",
+      "conclusion": "The three real expectations give precisely the Bloch coordinates used in the equatorial and sign-product tests.",
+      "definitions": "The definition takes the real part of Tr(τ P). For Hermitian τ and P this trace is real by conjugation and cyclicity.",
+      "dependencies": "The Pauli matrices on Target.lean lines 12–19 use the usual X and Z, with Y = iXZ and the same sign convention as §2.3.",
+      "hypotheses": "The density guards ensure Hermitian inputs, and the frozen Pauli matrices for X, Y and Z are Hermitian.",
+      "nonvacuity": "A pure state with Bloch vector (3/5, 4/5, 0) has zero Z expectation and positive X and Y expectations.",
+      "quantifiers": "The expectation applies to either one-qubit density matrix and to the X, Y and Z Pauli labels used in the target.",
+      "scope_and_credit": "The coordinate interpretation follows the Bloch vector in §5.2 and its explicit Wigner expansion in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q=p=1 the Y exponent is even and the X and Z exponents are odd, in agreement with the binary sign convention.",
+      "clause": "phase-point-frame",
+      "conclusion": "The resulting operator agrees with arXiv v4 Eq. (3) and determines the specified frame chirality.",
+      "definitions": "The X sign uses p, the Y sign uses q+p and the Z sign uses q. The sum of binary representatives yields the same parity in the Y exponent.",
+      "dependencies": "The construction uses the frozen Pauli matrices and scalar multiplication on two-by-two complex matrices.",
+      "hypotheses": "The half-factor and identity matrix belong to the fixed Wootters phase-point operator at every binary pair.",
+      "nonvacuity": "Fin 2 × Fin 2 has four phase points. The (0,0) point gives one half of I+X+Y+Z.",
+      "quantifiers": "A single-qubit phase point ranges over all four ordered binary pairs (q,p) represented by Fin 2 × Fin 2.",
+      "scope_and_credit": "The frame is the product frame specified by Dutta and Tushar in §2.3, with the Wootters construction credited there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the target passes the one-qubit phase-point operator directly. For n=2 the point set has sixteen elements and is summed in full.",
+      "clause": "tensor-frame-and-wigner",
+      "conclusion": "For density matrices the real part preserves the full real trace pairing, so these definitions give Eqs. (3)–(4) in the two dimensions used.",
+      "definitions": "The tensor frame uses a Kronecker product, and Wigner takes the real trace pairing divided by the cardinality of the matrix index type.",
+      "dependencies": "The frozen definitions use Matrix.trace, Fintype.card and the matrix Kronecker product from Mathlib.",
+      "hypotheses": "The single and joint matrix index types have cardinalities two and four, giving the stated 2 to the power minus n normalization.",
+      "nonvacuity": "Both phase spaces and frame families are nonempty. The joint frame and joint distance also apply to entangled stabilizer density matrices.",
+      "quantifiers": "For n equal to one or two the Wigner function evaluates at every phase point, with a pair of one-qubit points in the two-qubit case.",
+      "scope_and_credit": "The application of the authors’ n-qubit frame is confined to the one-qubit inputs and their two-qubit product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subgroup without a common +1 line cannot supply a normalized witness. For an order-2^n subgroup fixing a nonzero vector, averaging the group gives a rank-one projector since every nonscalar Pauli has trace zero.",
+      "clause": "pauli-stabilizer-projectors",
+      "conclusion": "Stab is the pure stabilizer projector set in §2.1. The two-qubit selection imposes no product-state constraint and includes Bell projectors.",
+      "definitions": "The Pauli operators have all four scalar phases and all Pauli tensor words. The fixed subspace is a complex line and vecMulVec forms its rank-one projector.",
+      "dependencies": "The phase list, the two Pauli sets, a unitary subgroup, the cardinality of the index type, and the normalized vector specify the stabilizer set.",
+      "hypotheses": "The subgroup lies in the unitary group, its elements belong to the Pauli set, its order equals 2^n, and its elements commute pairwise.",
+      "nonvacuity": "The group generated by Z fixes the computational zero state on one qubit. The two-qubit Bell group generated by XX and ZZ gives an entangled example.",
+      "quantifiers": "The construction ranges over all abelian subgroups in the corresponding one- or two-qubit Pauli group and over normalized common fixed vectors.",
+      "scope_and_credit": "The group-theoretic definition comes from Dutta and Tushar §2.1. Section 3.1 explicitly includes all sixty pure two-qubit stabilizers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A Wigner vector lying in the free convex hull has distance zero, including mixtures of pure stabilizers. The target’s strict magic condition excludes that case for the first input.",
+      "clause": "free-polytope-and-l1-distance",
+      "conclusion": "COne and CTwo implement the scalar distance of Definition 3.1 for the single-qubit states and the joint state respectively.",
+      "definitions": "Wfree is the real convex hull of the Wigner image of Stab. WithLp.toLp 1 makes Metric.infDist the sum-of-absolute-values distance.",
+      "dependencies": "The Wigner image depends on the fixed frame and the full stabilizer set. The metric on the finite phase-space vectors is the Mathlib L1 metric.",
+      "hypotheses": "The stabilizer Wigner set is finite and nonempty in both dimensions. Its convex hull is compact, so the infimum is attained and equals the manuscript minimum.",
+      "nonvacuity": "A computational-basis stabilizer contributes a free point in either dimension. The two first-input witnesses in the pinned declaration have strictly positive distance.",
+      "quantifiers": "The distance minimizes over every vector in the convex hull of all pure stabilizer Wigner vectors for the applicable dimension.",
+      "scope_and_credit": "The definitions follow §§3.1–3.2. Joint approximation permits convex combinations involving entangled stabilizer states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the product upper bound of Theorem 4.7 is attained, this expression is zero. The sign of the deficit is separate from the sign-product hypothesis on the second state.",
+      "clause": "tensor-product-deficit",
+      "conclusion": "The sign and normalization agree with the §5.2 Fig. 1 caption, which measures the amount by which the joint distance falls below the product upper bound.",
+      "definitions": "The deficit subtracts both one and the two-qubit distance of the tensor product from the product of the two shifted one-qubit distances.",
+      "dependencies": "The construction uses COne twice, CTwo once and the Kronecker product on matrices in the given order.",
+      "hypotheses": "The one-qubit frame is used for the factors and the associated two-qubit tensor frame for their product.",
+      "nonvacuity": "The fixed declaration applies the same deficit to two admitted pairs and certifies distinct values after normalizing by the first distance.",
+      "quantifiers": "The deficit takes two one-qubit density matrix inputs and outputs a real scalar.",
+      "scope_and_credit": "Dutta and Tushar define the comparison in the Fig. 1 caption and use the same deficit in Eq. (20).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second state’s product equal to zero is outside the positive branch. First states with C=0 are outside the equatorial magic domain.",
+      "clause": "equatorial-magic-and-positive-branch",
+      "conclusion": "The required equality holds on the stated branch if a single factor fulfils the target. The target carries the hypotheses into that equality without adding a σ-magic requirement.",
+      "definitions": "Equatorial magic is expressed by zero Z expectation and strictly positive Wigner distance. Positive branch is a strictly positive product of the second state’s X, Y and Z expectations.",
+      "dependencies": "This restriction uses IsDensity, the real Bloch expectation in the fixed Pauli convention, and COne.",
+      "hypotheses": "The Lean implications require both density conditions, the equality for the first Z coordinate and both strict inequalities. The paper singles out s(σ)>0 in Eq. (20).",
+      "nonvacuity": "The pinned declaration uses first-state Bloch vectors (3/5,4/5,0) and (5/13,12/13,0), with positive distances, and a common second vector (1/9,4/9,8/9).",
+      "quantifiers": "Every first density matrix and every second density matrix satisfying their respective tests fall under the same proposed factor.",
+      "scope_and_credit": "Section 5.2 defines the sign using the product of all three coordinates. Remark 5.2 and Conjecture 5.5 identify the branch relevant to the factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Function values outside the eligible second inputs are unconstrained by the registered Eq. (20) clause. Within the branch C(ρ)>0 permits the ratio test.",
+      "clause": "universal-factorization",
+      "conclusion": "The frozen proposition asserts the factorization equality in the positive direction. The cited result proves the negation of the existence of such a function.",
+      "definitions": "The function space in Lean is QubitMatrix → ℝ. A real function on density matrices extends to all matrices arbitrarily outside that subset.",
+      "dependencies": "The proposition depends only on the frozen Mathlib-based definitions. The separate solution imports the pinned result and transports the universal factorization through the matched definitions.",
+      "hypotheses": "The equation is required for equatorial magic ρ and strictly positive Bloch-product σ. Its restriction to valid inputs is identical in the two formulations.",
+      "nonvacuity": "The pinned result uses a common eligible σ with two eligible first states and yields different ratios, 7/18 and 17/36 as recorded in the dossier.",
+      "quantifiers": "The existential f precedes both universal state binders. Thus at any fixed eligible σ all eligible first states require the same value f(σ).",
+      "scope_and_credit": "This is the Eq. (20) equality clause proposed by Dutta and Tushar. The paper’s full conjecture further restricts the factor, hence a refutation of this necessary clause refutes it. TrureTuring supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46f578d61dcf0e48bd2feede3352187ccd8730f42b1c85ca750235b7600ae038",
+  "repository": "lean4human/L4H-20261210-061131-1B3C-dutta-tushar-wigner-distance-factored-deficit",
+  "reviewer_operation": "site-review-K5AngRWmJCuEwuyYqfVuYMgIszFt3Z6crB1hBz2pSn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the positive-branch equality clause of Eq. (20) and defines its entire mathematical domain. Its density conditions, Pauli coordinates, fixed frame, Wigner normalization, full stabilizer hull, L1 distance, signed deficit, strict branch guards and common factor are each anchored to the frozen Target.lean. The published request preserves these formulas in English and Chinese. Conjecture 5.5 also restricts the factor to be nonnegative and to depend on absolute Bloch coordinates, with a zero-set condition. Every factor satisfying the original conjecture would satisfy the registered equality, so refuting this equality clause answers Conjecture 5.5 while the more general functional-dependence question of §8.4(iv) retains its own scope.",
+  "source_digest": "052f3c361fa0b7b501ae2e6e415d7b658775cb4e1b9a6440585522b17cec96db",
+  "target_id": "proposition"
+}
