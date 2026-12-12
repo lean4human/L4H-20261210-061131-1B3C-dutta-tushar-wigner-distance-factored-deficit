@@ -75,10 +75,22 @@ noncomputable def WignerDeficit.deficit (ρ σ : WignerDeficit.QubitMatrix) : �
   (1 + WignerDeficit.COne ρ) * (1 + WignerDeficit.COne σ) - 1 -
     WignerDeficit.CTwo (ρ ⊗ₖ σ)
 
-/-- The positive-branch factorization in Dutta and Tushar, Conjecture 5.5, Eq. (20). -/
+/-- The three absolute Pauli expectations of a qubit state. -/
+noncomputable def WignerDeficit.absolutePauliInvariants (σ : WignerDeficit.QubitMatrix) :
+    ℝ × ℝ × ℝ :=
+  (|WignerDeficit.bloch σ .X|, |WignerDeficit.bloch σ .Y|, |WignerDeficit.bloch σ .Z|)
+
+noncomputable def WignerDeficit.blochProduct (σ : WignerDeficit.QubitMatrix) : ℝ :=
+  WignerDeficit.bloch σ .X * WignerDeficit.bloch σ .Y * WignerDeficit.bloch σ .Z
+
+/-- Dutta and Tushar, arXiv:2603.20792v4, Conjecture 5.5, Eq. (20). -/
 def wishpool_target_prop : Prop :=
-  ∃ f : WignerDeficit.QubitMatrix → ℝ, ∀ ρ σ : WignerDeficit.QubitMatrix,
-    WignerDeficit.IsDensity ρ → WignerDeficit.bloch ρ .Z = 0 →
-    0 < WignerDeficit.COne ρ → WignerDeficit.IsDensity σ →
-    0 < WignerDeficit.bloch σ .X * WignerDeficit.bloch σ .Y * WignerDeficit.bloch σ .Z →
-    WignerDeficit.deficit ρ σ = WignerDeficit.COne ρ * f σ
+  ∃ f : (ℝ × ℝ × ℝ) → ℝ,
+    (∀ σ : WignerDeficit.QubitMatrix, WignerDeficit.IsDensity σ →
+      0 ≤ f (WignerDeficit.absolutePauliInvariants σ) ∧
+        (f (WignerDeficit.absolutePauliInvariants σ) = 0 ↔ WignerDeficit.blochProduct σ ≤ 0)) ∧
+    ∀ ρ σ : WignerDeficit.QubitMatrix,
+      WignerDeficit.IsDensity ρ → WignerDeficit.bloch ρ .Z = 0 →
+      0 < WignerDeficit.COne ρ → WignerDeficit.IsDensity σ →
+      0 < WignerDeficit.blochProduct σ →
+      WignerDeficit.deficit ρ σ = WignerDeficit.COne ρ * f (WignerDeficit.absolutePauliInvariants σ)
