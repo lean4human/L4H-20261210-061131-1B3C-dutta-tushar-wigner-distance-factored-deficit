@@ -24,6 +24,30 @@
           "value": "猜想询问在 Bloch 坐标乘积为正的分支上，张量积亏量能否由第二个态的绝对 Pauli 期望值所决定的同一非负因子给出，并指定该因子的全部零点。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero Bloch product forces a zero factor and lies outside the factorization equality. States at zero first-state Wigner distance and states off the equator lie outside the antecedents of that equality.",
+        "correspondence": {
+          "conclusion": "A single function on absolute Pauli expectation triples gives the factor, is nonnegative on every density input, vanishes exactly on the nonpositive sign branch, and satisfies the positive-branch equality.",
+          "correspondence": "The first conjunct applies the factor conditions to every density matrix. The second conjunct quantifies both density matrices and expresses the factorization using the same factor and the same distance definitions.",
+          "definitions": "The target uses trace-one positive semidefinite qubit matrices, the fixed Wootters product phase points, and the full convex hull of pure stabilizer Wigner functions.",
+          "hypotheses": "The first state is equatorial and has positive Wigner distance. The second state is any qubit density matrix with strictly positive Bloch coordinate product for the equation.",
+          "reviewer": "site-review-1kErp70jGDUDQl55xO6r1IRPVmeCFKdfHCo7xE-4LUk",
+          "scope": "The target preserves the literal constraints in Conjecture 5.5. Section 8.4 separately asks about general Pauli-covariant dependence and explicitly allows the sign as an invariant.",
+          "source_statement": "Dutta and Tushar pose Conjecture 5.5 in Section 5.4 of version four. Equation twenty and the sentence after it jointly specify the common factor and its scaling law."
+        },
+        "dependencies": "The target imports Mathlib for matrices, finite subgroups, convex hulls and metric distance. The fixed Trureturing theorem is used in the separate proof submission.",
+        "domains": "The matrices act on complex Hilbert spaces of dimensions two and four. The real factor is evaluated on triples realized by single-qubit density matrices, so extension away from that set imposes no extra conditions.",
+        "evidence": {
+          "audit_sha256": "5225b8a0d46287c18bed3e038b8dd4021ea1a141007750327d9b7ddd42ee0873",
+          "owner_pull_request": 2,
+          "proposal_sha256": "2282263148e0ed1050cdef351bb500829dc2d298780e600b50ec12fe0f3f0566"
+        },
+        "nonvacuity": "The fixed result supplies two density matrices on the equator with positive Wigner distances and a common positive-product second state. Z stabilizer subgroups also supply points for both distance minima.",
+        "preparer": "site-publication-f8a88d834c8898f39890a55423c7c33db9f219fd",
+        "reviewer": "site-review-1kErp70jGDUDQl55xO6r1IRPVmeCFKdfHCo7xE-4LUk",
+        "source_sha256": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5",
+        "target_digest": "497006043465e10176a7022427eb6771a804c8c8cdc36f05a8d524d7ed0e1a6e"
+      },
       "source": {
         "authors": [
           "Soumyojyoti Dutta",
@@ -35,7 +59,7 @@
         "revision": "f8a88d834c8898f39890a55423c7c33db9f219fd",
         "sha256": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "497006043465e10176a7022427eb6771a804c8c8cdc36f05a8d524d7ed0e1a6e"
     }
   }
