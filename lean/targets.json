@@ -32,11 +32,11 @@
         "locator": "Printed p. 9, §5.4, Conjecture 5.5 (Factored deficit), Eq. (20), the factorization for equatorial magic states and a second state with positive Bloch-coordinate product.",
         "path": "README.md",
         "prior_credit": "Dutta and Tushar give numerical evidence on a meridian slice in §5.3 and propose the factorization in Eq. (20), with extra conditions on the factor. TrureTuring’s fixed Lean declaration refutes the existence of a factor depending only on the second state. This also refutes Eq. (20) with the paper’s extra conditions.",
-        "revision": "d3c81e062e4c1bbd3da3797f28e44e3b64f99a55",
-        "sha256": "052f3c361fa0b7b501ae2e6e415d7b658775cb4e1b9a6440585522b17cec96db"
+        "revision": "4f062007176b905da5a7835a1dc63dfc1d388f96",
+        "sha256": "81cdfe2eb0453a2610fdfa4d7cad6769c3aee0912e777d50d5a0d4930dc6ac35"
       },
       "state": "preparing",
-      "target_digest": "9f1942a275deb21f61df4dfda4060f5c95afdc98c4fcb08152ad47d75f4d6a60"
+      "target_digest": "6cee7ecb1c06349c1b2997dc3ce7086ee833a06e9a2b4d8a27651a6e21506dc3"
     }
   }
 }
