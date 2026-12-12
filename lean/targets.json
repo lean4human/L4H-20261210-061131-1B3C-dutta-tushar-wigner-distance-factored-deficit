@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For single-qubit density matrices $\\rho,\\sigma$, use the Wigner distance $C$ in the fixed Wootters product frame and define the tensor-product deficit by\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\nDoes there exist one real-valued function $f$ of the second state such that\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)\n$$\nfor every equatorial magic state $\\rho$ and every single-qubit state $\\sigma$ whose Bloch-coordinate product is positive? Here equatorial magic means $r_z(\\rho)=0$ and $C(\\rho)>0$. The condition on $\\sigma$ is $r_x(\\sigma)r_y(\\sigma)r_z(\\sigma)>0$.",
+          "statement": "For single-qubit density matrices $\\rho,\\sigma$, use the Wigner distance $C$ in the fixed Wootters product frame and define the tensor-product deficit by\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\nWrite $a(\\sigma)=(|r_x(\\sigma)|,|r_y(\\sigma)|,|r_z(\\sigma)|)$ and $s(\\sigma)=\\operatorname{sgn}(r_x(\\sigma)r_y(\\sigma)r_z(\\sigma))$. Does there exist one real-valued function $F$ of the absolute Pauli expectation triple, with $f(\\sigma)=F(a(\\sigma))$, satisfying\n$$\nf(\\sigma)\\ge 0,\\qquad f(\\sigma)=0\\ \\Longleftrightarrow\\ s(\\sigma)\\le 0\n$$\nfor every single-qubit state $\\sigma$, and\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)\n$$\nfor every equatorial magic state $\\rho$ and every single-qubit state $\\sigma$ with $s(\\sigma)>0$? An equatorial magic state satisfies $r_z(\\rho)=0$ and $C(\\rho)>0$.",
           "title": "Positive-branch factorization of the Wigner-distance deficit (Dutta–Tushar, Conjecture 5.5)",
-          "value": "This asks whether the loss from the product upper bound, divided by $C(\\rho)$, is independent of the equatorial magic input when the second state is fixed on the positive Bloch-product branch."
+          "value": "The conjecture asks whether a single nonnegative factor determined by the absolute Pauli expectations of the second state accounts for the tensor-product deficit on the positive Bloch-product branch. The conjecture also specifies exactly where the factor vanishes."
         },
         "zh": {
-          "statement": "对单量子比特密度矩阵 $\\rho,\\sigma$，在固定的 Wootters 乘积相空间框架中取 Wigner 距离 $C$，并定义张量积亏量\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\n是否存在一个只依赖第二个态的实值函数 $f$，使得对每个赤道魔态 $\\rho$ 和每个 Bloch 坐标乘积为正的单量子比特态 $\\sigma$，均有\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)?\n$$\n其中，赤道魔态满足 $r_z(\\rho)=0$ 和 $C(\\rho)>0$，而 $\\sigma$ 满足 $r_x(\\sigma)r_y(\\sigma)r_z(\\sigma)>0$。",
+          "statement": "对单量子比特密度矩阵 $\\rho,\\sigma$，在固定的 Wootters 乘积相空间框架中取 Wigner 距离 $C$，并定义张量积亏量\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\n记 $a(\\sigma)=(|r_x(\\sigma)|,|r_y(\\sigma)|,|r_z(\\sigma)|)$ 和 $s(\\sigma)=\\operatorname{sgn}(r_x(\\sigma)r_y(\\sigma)r_z(\\sigma))$。作者询问是否存在一个以绝对 Pauli 期望值三元组为输入的实值函数 $F$，使得 $f(\\sigma)=F(a(\\sigma))$ 对每个单量子比特态 $\\sigma$ 均满足\n$$\nf(\\sigma)\\ge 0,\\qquad f(\\sigma)=0\\ \\Longleftrightarrow\\ s(\\sigma)\\le 0,\n$$\n且对每个赤道魔态 $\\rho$ 和每个满足 $s(\\sigma)>0$ 的单量子比特态 $\\sigma$ 均有\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma).\n$$\n赤道魔态满足 $r_z(\\rho)=0$ 和 $C(\\rho)>0$。",
           "title": "Wigner 距离亏量在正分支的因子化（Dutta–Tushar 猜想 5.5）",
-          "value": "固定 Bloch 坐标乘积为正的第二个态后，本题考察实际距离相对乘积上界的亏量除以 $C(\\rho)$，是否与赤道魔态输入无关。"
+          "value": "猜想询问在 Bloch 坐标乘积为正的分支上，张量积亏量能否由第二个态的绝对 Pauli 期望值所决定的同一非负因子给出，并指定该因子的全部零点。"
         }
       },
       "source": {
@@ -29,14 +29,14 @@
           "Soumyojyoti Dutta",
           "Tushar"
         ],
-        "locator": "Printed p. 9, §5.4, Conjecture 5.5 (Factored deficit), Eq. (20), the factorization for equatorial magic states and a second state with positive Bloch-coordinate product.",
+        "locator": "Printed p. 9, §5.4, Conjecture 5.5 (Factored deficit), Eq. (20) and the following sentence specifying the factor. Printed p. 8, §5.2, defines the Bloch-product sign and deficit. Printed p. 3, §2.1, gives the stabilizer subgroup definition.",
         "path": "README.md",
-        "prior_credit": "Dutta and Tushar give numerical evidence on a meridian slice in §5.3 and propose the factorization in Eq. (20), with extra conditions on the factor. TrureTuring’s fixed Lean declaration refutes the existence of a factor depending only on the second state. This also refutes Eq. (20) with the paper’s extra conditions.",
-        "revision": "4f062007176b905da5a7835a1dc63dfc1d388f96",
-        "sha256": "81cdfe2eb0453a2610fdfa4d7cad6769c3aee0912e777d50d5a0d4930dc6ac35"
+        "prior_credit": "Soumyojyoti Dutta and Tushar give numerical evidence on a meridian slice in §5.3 and pose the factored deficit conjecture in §5.4. Trureturing's fixed Lean refutation shows that two equatorial magic states force different factors at a common second state in the positive Bloch-product branch. A factor satisfying the full conjecture would satisfy both of those equations.",
+        "revision": "f8a88d834c8898f39890a55423c7c33db9f219fd",
+        "sha256": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5"
       },
       "state": "preparing",
-      "target_digest": "6cee7ecb1c06349c1b2997dc3ce7086ee833a06e9a2b4d8a27651a6e21506dc3"
+      "target_digest": "497006043465e10176a7022427eb6771a804c8c8cdc36f05a8d524d7ed0e1a6e"
     }
   }
 }
