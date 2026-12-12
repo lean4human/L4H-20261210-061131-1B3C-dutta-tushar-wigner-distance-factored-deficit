@@ -38,3 +38,25 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \sum_\alpha |W_\tau(\alpha)-w(\alpha)|.
     $$
     Here $\mathrm{Stab}_n$ consists of the rank-one projectors onto the common $+1$ eigenspaces of abelian subgroups of order $2^n$ in the $n$-qubit Pauli group. The Pauli group consists of tensor products of $I,X,Y,Z$ multiplied by phases in $\{1,-1,i,-i\}$. The two-qubit polytope includes Wigner functions of entangled stabilizer states.
+
+## Source attribution
+
+Authors: Soumyojyoti Dutta, Tushar
+
+Location: Printed p. 9, §5.4, Conjecture 5.5 (Factored deficit), Eq. (20), the factorization for equatorial magic states and a second state with positive Bloch-coordinate product.
+
+Dutta and Tushar give numerical evidence on a meridian slice in §5.3 and propose the factorization in Eq. (20), with extra conditions on the factor. TrureTuring’s fixed Lean declaration refutes the existence of a factor depending only on the second state. This also refutes Eq. (20) with the paper’s extra conditions.
+
+Previous manuscript commit: `d3c81e062e4c1bbd3da3797f28e44e3b64f99a55`
+
+## 中文题面
+
+对单量子比特密度矩阵 $\rho,\sigma$，在固定的 Wootters 乘积相空间框架中取 Wigner 距离 $C$，并定义张量积亏量
+$$
+D(\rho,\sigma)=(1+C(\rho))(1+C(\sigma))-1-C(\rho\otimes\sigma).
+$$
+是否存在一个只依赖第二个态的实值函数 $f$，使得对每个赤道魔态 $\rho$ 和每个 Bloch 坐标乘积为正的单量子比特态 $\sigma$，均有
+$$
+D(\rho,\sigma)=C(\rho)f(\sigma)?
+$$
+其中，赤道魔态满足 $r_z(\rho)=0$ 和 $C(\rho)>0$，而 $\sigma$ 满足 $r_x(\sigma)r_y(\sigma)r_z(\sigma)>0$。
