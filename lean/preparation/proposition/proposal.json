@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one. The quantifiers include mixed states. The Pauli expectations are $r_j(\\tau)=\\operatorname{Tr}(\\tau P_j)$ for $(P_x,P_y,P_z)=(X,Y,Z)$.",
+      "id": "density-and-bloch",
+      "lean_fragment": "def WignerDeficit.IsDensity (ρ : WignerDeficit.QubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def WignerDeficit.bloch (ρ : WignerDeficit.QubitMatrix)\n    (p : WignerDeficit.Pauli) : ℝ :=\n  (ρ * WignerDeficit.pauliMatrix p).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a=(q,p)\\in\\mathbb F_2^2$, use the phase-point operator\n$$\nA_a=\\tfrac12\\bigl(I+(-1)^pX+(-1)^{q+p}Y+(-1)^qZ\\bigr).\n$$\nFor $n=1,2$, set $A_\\alpha=A_{a_1}\\otimes\\cdots\\otimes A_{a_n}$ at $\\alpha=(a_1,\\ldots,a_n)$ and $W_\\tau(\\alpha)=2^{-n}\\operatorname{Tr}(\\tau A_\\alpha)$.",
+      "id": "wootters-frame",
+      "lean_fragment": "noncomputable def WignerDeficit.phasePoint (a : WignerDeficit.PhasePoint) :\n    WignerDeficit.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • WignerDeficit.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • WignerDeficit.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • WignerDeficit.pauliMatrix .Z)\n\nnoncomputable def WignerDeficit.phasePointTwo\n    (a : WignerDeficit.PhasePoint × WignerDeficit.PhasePoint) : WignerDeficit.TwoQubitMatrix :=\n  WignerDeficit.phasePoint a.1 ⊗ₖ WignerDeficit.phasePoint a.2\n\nnoncomputable def WignerDeficit.Wigner {ι α : Type*} [Fintype ι]\n    (A : α → Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ) : α → ℝ :=\n  fun a => (ρ * A a).trace.re / Fintype.card ι",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $n$-qubit Pauli group consists of tensor products of $I,X,Y,Z$ multiplied by phases in $\\{1,-1,i,-i\\}$. For each abelian subgroup of this group of order $2^n$ with a one-dimensional common $+1$ eigenspace, $\\mathrm{Stab}_n$ contains the rank-one projector onto that eigenspace. These are all the elements of $\\mathrm{Stab}_n$. The two-qubit polytope includes Wigner functions of entangled stabilizer states.",
+      "id": "stabilizer-projectors",
+      "lean_fragment": "def WignerDeficit.pauliOne : Set WignerDeficit.QubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p : WignerDeficit.Pauli,\n    P = c • WignerDeficit.pauliMatrix p}\n\ndef WignerDeficit.pauliTwo : Set WignerDeficit.TwoQubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p q : WignerDeficit.Pauli,\n    P = c • (WignerDeficit.pauliMatrix p ⊗ₖ WignerDeficit.pauliMatrix q)}\n\n/-- Projectors onto the common +1 eigenspaces of abelian Pauli subgroups of order 2^n. -/\ndef WignerDeficit.Stab {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (P : Set (Matrix ι ι ℂ)) : Set (Matrix ι ι ℂ) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup ι ℂ)) (ψ : ι → ℂ),\n    (∀ g : S, (g.val.val : Matrix ι ι ℂ) ∈ P) ∧\n    Nat.card S = Fintype.card ι ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n    (∀ v : ι → ℂ, (∀ g : S, Matrix.mulVec (g.val.val : Matrix ι ι ℂ) v = v) ↔\n      ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance is\n$$\nC(\\tau)=\\min_{w\\in\\operatorname{conv}\\{W_\\omega:\\ \\omega\\in\\mathrm{Stab}_n\\}}\n\\sum_\\alpha |W_\\tau(\\alpha)-w(\\alpha)|.\n$$",
+      "id": "distance",
+      "lean_fragment": "def WignerDeficit.Wfree {ι α : Type*} [Fintype ι] [DecidableEq ι]\n    (A : α → Matrix ι ι ℂ) (P : Set (Matrix ι ι ℂ)) : Set (α → ℝ) :=\n  convexHull ℝ (WignerDeficit.Wigner A '' WignerDeficit.Stab P)\n\nnoncomputable def WignerDeficit.COne (ρ : WignerDeficit.QubitMatrix) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (WignerDeficit.Wigner WignerDeficit.phasePoint ρ))\n    (WithLp.toLp 1 '' WignerDeficit.Wfree WignerDeficit.phasePoint WignerDeficit.pauliOne)\n\nnoncomputable def WignerDeficit.CTwo (ρ : WignerDeficit.TwoQubitMatrix) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (WignerDeficit.Wigner WignerDeficit.phasePointTwo ρ))\n    (WithLp.toLp 1 '' WignerDeficit.Wfree WignerDeficit.phasePointTwo WignerDeficit.pauliTwo)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).",
+      "id": "tensor-deficit",
+      "lean_fragment": "noncomputable def WignerDeficit.deficit (ρ σ : WignerDeficit.QubitMatrix) : ℝ :=\n  (1 + WignerDeficit.COne ρ) * (1 + WignerDeficit.COne σ) - 1 -\n    WignerDeficit.CTwo (ρ ⊗ₖ σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(\\sigma)=(|r_x(\\sigma)|,|r_y(\\sigma)|,|r_z(\\sigma)|)$ and $s(\\sigma)=\\operatorname{sgn}(r_x(\\sigma)r_y(\\sigma)r_z(\\sigma))$. Does there exist one real-valued function $F$ of the absolute Pauli expectation triple, with $f(\\sigma)=F(a(\\sigma))$, satisfying\n$$\nf(\\sigma)\\ge 0,\\qquad f(\\sigma)=0\\ \\Longleftrightarrow\\ s(\\sigma)\\le 0\n$$\nfor every single-qubit state $\\sigma$,",
+      "id": "absolute-factor-and-zero-set",
+      "lean_fragment": "noncomputable def WignerDeficit.absolutePauliInvariants (σ : WignerDeficit.QubitMatrix) :\n    ℝ × ℝ × ℝ :=\n  (|WignerDeficit.bloch σ .X|, |WignerDeficit.bloch σ .Y|, |WignerDeficit.bloch σ .Z|)\n\nnoncomputable def WignerDeficit.blochProduct (σ : WignerDeficit.QubitMatrix) : ℝ :=\n  WignerDeficit.bloch σ .X * WignerDeficit.bloch σ .Y * WignerDeficit.bloch σ .Z\n\n/-- Dutta and Tushar, arXiv:2603.20792v4, Conjecture 5.5, Eq. (20). -/\ndef wishpool_target_prop : Prop :=\n  ∃ f : (ℝ × ℝ × ℝ) → ℝ,\n    (∀ σ : WignerDeficit.QubitMatrix, WignerDeficit.IsDensity σ →\n      0 ≤ f (WignerDeficit.absolutePauliInvariants σ) ∧\n        (f (WignerDeficit.absolutePauliInvariants σ) = 0 ↔ WignerDeficit.blochProduct σ ≤ 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every single-qubit state $\\sigma$, and\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)\n$$\nfor every equatorial magic state $\\rho$ and every single-qubit state $\\sigma$ with $s(\\sigma)>0$? An equatorial magic state satisfies $r_z(\\rho)=0$ and $C(\\rho)>0$.",
+      "id": "positive-branch-factorization",
+      "lean_fragment": "    ∀ ρ σ : WignerDeficit.QubitMatrix,\n      WignerDeficit.IsDensity ρ → WignerDeficit.bloch ρ .Z = 0 →\n      0 < WignerDeficit.COne ρ → WignerDeficit.IsDensity σ →\n      0 < WignerDeficit.blochProduct σ →\n      WignerDeficit.deficit ρ σ = WignerDeficit.COne ρ * f (WignerDeficit.absolutePauliInvariants σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8a88d834c8898f39890a55423c7c33db9f219fd",
+  "reading": {
+    "en": {
+      "contribution": "The target records the complete factorization conjecture in the fixed Wootters frame, including the absolute Pauli expectations, nonnegativity and the exact zero set of the common factor.",
+      "credit": "Soumyojyoti Dutta and Tushar posed the conjecture and reported numerical evidence on a meridian slice. Trureturing proved a counterexample using two equatorial magic first states and a common second state with positive Bloch coordinate product.",
+      "motivation": "The product upper bound on Wigner distance can have a deficit. Dutta and Tushar asked whether the Wigner distance of the first equatorial magic state accounts for its entire contribution to that deficit.",
+      "statement": "For single-qubit density matrices $\\rho,\\sigma$, use the Wigner distance $C$ in the fixed Wootters product frame and define the tensor-product deficit by\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\nWrite $a(\\sigma)=(|r_x(\\sigma)|,|r_y(\\sigma)|,|r_z(\\sigma)|)$ and $s(\\sigma)=\\operatorname{sgn}(r_x(\\sigma)r_y(\\sigma)r_z(\\sigma))$. Does there exist one real-valued function $F$ of the absolute Pauli expectation triple, with $f(\\sigma)=F(a(\\sigma))$, satisfying\n$$\nf(\\sigma)\\ge 0,\\qquad f(\\sigma)=0\\ \\Longleftrightarrow\\ s(\\sigma)\\le 0\n$$\nfor every single-qubit state $\\sigma$, and\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma)\n$$\nfor every equatorial magic state $\\rho$ and every single-qubit state $\\sigma$ with $s(\\sigma)>0$? An equatorial magic state satisfies $r_z(\\rho)=0$ and $C(\\rho)>0$.",
+      "title": "Positive-branch factorization of the Wigner-distance deficit (Dutta–Tushar, Conjecture 5.5)"
+    },
+    "zh": {
+      "contribution": "冻结命题在固定 Wootters 框架下完整表述因子化猜想，保留第二个态的绝对 Pauli 期望值以及同一因子的非负性和精确零点条件。",
+      "credit": "Soumyojyoti Dutta 与 Tushar 提出猜想，并给出子午线切片的数值证据。Trureturing 使用两个赤道魔态和同一个 Bloch 坐标乘积为正的第二态给出形式化否证。",
+      "motivation": "张量积的 Wigner 距离可能低于乘积上界。作者询问第一个赤道魔态对这一亏量的影响，能否全由该态的 Wigner 距离体现。",
+      "statement": "对单量子比特密度矩阵 $\\rho,\\sigma$，在固定的 Wootters 乘积相空间框架中取 Wigner 距离 $C$，并定义张量积亏量\n$$\nD(\\rho,\\sigma)=(1+C(\\rho))(1+C(\\sigma))-1-C(\\rho\\otimes\\sigma).\n$$\n记 $a(\\sigma)=(|r_x(\\sigma)|,|r_y(\\sigma)|,|r_z(\\sigma)|)$ 和 $s(\\sigma)=\\operatorname{sgn}(r_x(\\sigma)r_y(\\sigma)r_z(\\sigma))$。作者询问是否存在一个以绝对 Pauli 期望值三元组为输入的实值函数 $F$，使得 $f(\\sigma)=F(a(\\sigma))$ 对每个单量子比特态 $\\sigma$ 均满足\n$$\nf(\\sigma)\\ge 0,\\qquad f(\\sigma)=0\\ \\Longleftrightarrow\\ s(\\sigma)\\le 0,\n$$\n且对每个赤道魔态 $\\rho$ 和每个满足 $s(\\sigma)>0$ 的单量子比特态 $\\sigma$ 均有\n$$\nD(\\rho,\\sigma)=C(\\rho)f(\\sigma).\n$$\n赤道魔态满足 $r_z(\\rho)=0$ 和 $C(\\rho)>0$。",
+      "title": "Wigner 距离亏量在正分支的因子化（Dutta–Tushar 猜想 5.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061131-1B3C-dutta-tushar-wigner-distance-factored-deficit",
+  "review_scope": {
+    "boundary_cases": "A zero Bloch product forces a zero factor and lies outside the factorization equality. States at zero first-state Wigner distance and states off the equator lie outside the antecedents of that equality.",
+    "correspondence": {
+      "conclusion": "A single function on absolute Pauli expectation triples gives the factor, is nonnegative on every density input, vanishes exactly on the nonpositive sign branch, and satisfies the positive-branch equality.",
+      "correspondence": "The first conjunct applies the factor conditions to every density matrix. The second conjunct quantifies both density matrices and expresses the factorization using the same factor and the same distance definitions.",
+      "definitions": "The target uses trace-one positive semidefinite qubit matrices, the fixed Wootters product phase points, and the full convex hull of pure stabilizer Wigner functions.",
+      "hypotheses": "The first state is equatorial and has positive Wigner distance. The second state is any qubit density matrix with strictly positive Bloch coordinate product for the equation.",
+      "reviewer": "site-review-1kErp70jGDUDQl55xO6r1IRPVmeCFKdfHCo7xE-4LUk",
+      "scope": "The target preserves the literal constraints in Conjecture 5.5. Section 8.4 separately asks about general Pauli-covariant dependence and explicitly allows the sign as an invariant.",
+      "source_statement": "Dutta and Tushar pose Conjecture 5.5 in Section 5.4 of version four. Equation twenty and the sentence after it jointly specify the common factor and its scaling law."
+    },
+    "dependencies": "The target imports Mathlib for matrices, finite subgroups, convex hulls and metric distance. The fixed Trureturing theorem is used in the separate proof submission.",
+    "domains": "The matrices act on complex Hilbert spaces of dimensions two and four. The real factor is evaluated on triples realized by single-qubit density matrices, so extension away from that set imposes no extra conditions.",
+    "nonvacuity": "The fixed result supplies two density matrices on the equator with positive Wigner distances and a common positive-product second state. Z stabilizer subgroups also supply points for both distance minima.",
+    "preparer": "site-publication-f8a88d834c8898f39890a55423c7c33db9f219fd",
+    "reviewer": "site-review-1kErp70jGDUDQl55xO6r1IRPVmeCFKdfHCo7xE-4LUk",
+    "source_sha256": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5",
+    "target_digest": "497006043465e10176a7022427eb6771a804c8c8cdc36f05a8d524d7ed0e1a6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Soumyojyoti Dutta",
+      "Tushar"
+    ],
+    "locator": "Printed p. 9, §5.4, Conjecture 5.5 (Factored deficit), Eq. (20) and the following sentence specifying the factor. Printed p. 8, §5.2, defines the Bloch-product sign and deficit. Printed p. 3, §2.1, gives the stabilizer subgroup definition.",
+    "path": "README.md",
+    "prior_credit": "Soumyojyoti Dutta and Tushar give numerical evidence on a meridian slice in §5.3 and pose the factored deficit conjecture in §5.4. Trureturing's fixed Lean refutation shows that two equatorial magic states force different factors at a common second state in the positive Bloch-product branch. A factor satisfying the full conjecture would satisfy both of those equations.",
+    "revision": "f8a88d834c8898f39890a55423c7c33db9f219fd",
+    "sha256": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5"
+  },
+  "source_digest": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5",
+  "sources": {
+    "README.md": {
+      "sha256": "038ef2e585012a4ddc6f1865d33e3e46b2463cd987a031638f67433e69539fb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker ComplexOrder\n\nabbrev WignerDeficit.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev WignerDeficit.TwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\nabbrev WignerDeficit.PhasePoint := Fin 2 × Fin 2\n\ninductive WignerDeficit.Pauli\n  | I | X | Y | Z\n\ndef WignerDeficit.pauliX : WignerDeficit.QubitMatrix := !![0, 1; 1, 0]\ndef WignerDeficit.pauliZ : WignerDeficit.QubitMatrix := !![1, 0; 0, -1]\n\nnoncomputable def WignerDeficit.pauliMatrix : WignerDeficit.Pauli → WignerDeficit.QubitMatrix\n  | .I => 1\n  | .X => WignerDeficit.pauliX\n  | .Y => Complex.I • (WignerDeficit.pauliX * WignerDeficit.pauliZ)\n  | .Z => WignerDeficit.pauliZ\n\ndef WignerDeficit.IsDensity (ρ : WignerDeficit.QubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def WignerDeficit.bloch (ρ : WignerDeficit.QubitMatrix)\n    (p : WignerDeficit.Pauli) : ℝ :=\n  (ρ * WignerDeficit.pauliMatrix p).trace.re\n\nnoncomputable def WignerDeficit.phasePoint (a : WignerDeficit.PhasePoint) :\n    WignerDeficit.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • WignerDeficit.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • WignerDeficit.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • WignerDeficit.pauliMatrix .Z)\n\nnoncomputable def WignerDeficit.phasePointTwo\n    (a : WignerDeficit.PhasePoint × WignerDeficit.PhasePoint) : WignerDeficit.TwoQubitMatrix :=\n  WignerDeficit.phasePoint a.1 ⊗ₖ WignerDeficit.phasePoint a.2\n\nnoncomputable def WignerDeficit.Wigner {ι α : Type*} [Fintype ι]\n    (A : α → Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ) : α → ℝ :=\n  fun a => (ρ * A a).trace.re / Fintype.card ι\n\ndef WignerDeficit.pauliOne : Set WignerDeficit.QubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p : WignerDeficit.Pauli,\n    P = c • WignerDeficit.pauliMatrix p}\n\ndef WignerDeficit.pauliTwo : Set WignerDeficit.TwoQubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p q : WignerDeficit.Pauli,\n    P = c • (WignerDeficit.pauliMatrix p ⊗ₖ WignerDeficit.pauliMatrix q)}\n\n/-- Projectors onto the common +1 eigenspaces of abelian Pauli subgroups of order 2^n. -/\ndef WignerDeficit.Stab {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (P : Set (Matrix ι ι ℂ)) : Set (Matrix ι ι ℂ) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup ι ℂ)) (ψ : ι → ℂ),\n    (∀ g : S, (g.val.val : Matrix ι ι ℂ) ∈ P) ∧\n    Nat.card S = Fintype.card ι ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n    (∀ v : ι → ℂ, (∀ g : S, Matrix.mulVec (g.val.val : Matrix ι ι ℂ) v = v) ↔\n      ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}\n\ndef WignerDeficit.Wfree {ι α : Type*} [Fintype ι] [DecidableEq ι]\n    (A : α → Matrix ι ι ℂ) (P : Set (Matrix ι ι ℂ)) : Set (α → ℝ) :=\n  convexHull ℝ (WignerDeficit.Wigner A '' WignerDeficit.Stab P)\n\nnoncomputable def WignerDeficit.COne (ρ : WignerDeficit.QubitMatrix) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (WignerDeficit.Wigner WignerDeficit.phasePoint ρ))\n    (WithLp.toLp 1 '' WignerDeficit.Wfree WignerDeficit.phasePoint WignerDeficit.pauliOne)\n\nnoncomputable def WignerDeficit.CTwo (ρ : WignerDeficit.TwoQubitMatrix) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (WignerDeficit.Wigner WignerDeficit.phasePointTwo ρ))\n    (WithLp.toLp 1 '' WignerDeficit.Wfree WignerDeficit.phasePointTwo WignerDeficit.pauliTwo)\n\nnoncomputable def WignerDeficit.deficit (ρ σ : WignerDeficit.QubitMatrix) : ℝ :=\n  (1 + WignerDeficit.COne ρ) * (1 + WignerDeficit.COne σ) - 1 -\n    WignerDeficit.CTwo (ρ ⊗ₖ σ)\n\n/-- The three absolute Pauli expectations of a qubit state. -/\nnoncomputable def WignerDeficit.absolutePauliInvariants (σ : WignerDeficit.QubitMatrix) :\n    ℝ × ℝ × ℝ :=\n  (|WignerDeficit.bloch σ .X|, |WignerDeficit.bloch σ .Y|, |WignerDeficit.bloch σ .Z|)\n\nnoncomputable def WignerDeficit.blochProduct (σ : WignerDeficit.QubitMatrix) : ℝ :=\n  WignerDeficit.bloch σ .X * WignerDeficit.bloch σ .Y * WignerDeficit.bloch σ .Z\n\n/-- Dutta and Tushar, arXiv:2603.20792v4, Conjecture 5.5, Eq. (20). -/\ndef wishpool_target_prop : Prop :=\n  ∃ f : (ℝ × ℝ × ℝ) → ℝ,\n    (∀ σ : WignerDeficit.QubitMatrix, WignerDeficit.IsDensity σ →\n      0 ≤ f (WignerDeficit.absolutePauliInvariants σ) ∧\n        (f (WignerDeficit.absolutePauliInvariants σ) = 0 ↔ WignerDeficit.blochProduct σ ≤ 0)) ∧\n    ∀ ρ σ : WignerDeficit.QubitMatrix,\n      WignerDeficit.IsDensity ρ → WignerDeficit.bloch ρ .Z = 0 →\n      0 < WignerDeficit.COne ρ → WignerDeficit.IsDensity σ →\n      0 < WignerDeficit.blochProduct σ →\n      WignerDeficit.deficit ρ σ = WignerDeficit.COne ρ * f (WignerDeficit.absolutePauliInvariants σ)\n",
+    "state": "preparing",
+    "target_digest": "497006043465e10176a7022427eb6771a804c8c8cdc36f05a8d524d7ed0e1a6e"
+  },
+  "target_id": "proposition"
+}
